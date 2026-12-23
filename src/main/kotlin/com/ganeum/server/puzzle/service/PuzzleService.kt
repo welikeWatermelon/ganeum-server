@@ -22,7 +22,9 @@ class PuzzleService(
         val date = now.toLocalDate()
         val no = calendar.numberOf(date)
         if (no < 1 || rankings.get(no) == null) throw ApiException(ErrorCode.PUZZLE_NOT_READY)
-        return TodayResponse(no, date, calendar.nextPuzzleAt(date), now)
+        // 첫날에는 어제 문제가 없어 null이다
+        val yesterdayAnswer = rankings.get(no - 1)?.let { vectors.wordAt(it.answer) }
+        return TodayResponse(no, date, calendar.nextPuzzleAt(date), now, yesterdayAnswer)
     }
 
     fun guess(puzzleNo: Int, raw: String): GuessResponse {

@@ -8,12 +8,12 @@
 
 | 요청 | 본문 | 200 응답 |
 |---|---|---|
-| GET /v1/puzzles/today | 없음 | `{"puzzleNo":1,"date":"2026-12-26","nextPuzzleAt":"2026-12-27T00:00:00+09:00","serverTime":"2026-12-26T21:00:00+09:00"}` |
+| GET /v1/puzzles/today | 없음 | `{"puzzleNo":1,"date":"2026-12-26","nextPuzzleAt":"2026-12-27T00:00:00+09:00","serverTime":"2026-12-26T21:00:00+09:00","yesterdayAnswer":null}` |
 | POST /v1/puzzles/{no}/guesses | `{"word":"하늘"}` | `{"word":"하늘","score":46.44,"rank":13,"correct":false}` |
 | POST /v1/puzzles/{no}/neighbors | `{"answer":"바다"}` | `{"answer":"바다","words":[{"rank":1,"word":"육지","score":54.07}]}` (1000개) |
 | POST /v1/visits | 없음, `X-Install-Id` 필수 | 204. 같은 기기는 하루 한 번만 기록 |
 
-정답은 맞힌 사람만 안다. 정답을 알려주는 요청은 없다. 맞히면 `score` 100.0, `rank` null, `correct` true.
+오늘 정답은 맞힌 사람만 안다. 자정이 지나면 `today`의 `yesterdayAnswer`로 어제 정답을 알려준다. 첫날은 null. 맞히면 `score` 100.0, `rank` null, `correct` true.
 
 | HTTP | code | 상황 |
 |---|---|---|

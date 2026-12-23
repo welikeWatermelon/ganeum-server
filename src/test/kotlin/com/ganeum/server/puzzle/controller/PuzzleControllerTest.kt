@@ -56,13 +56,14 @@ class PuzzleControllerTest(@Autowired val mvc: MockMvc, @Autowired val clock: Mu
         andExpect(status().`is`(http)).andExpect(jsonPath("$.code").value(code))
 
     @Test
-    fun `오늘의 문제 정보에는 번호와 시각만 있다`() {
+    fun `오늘의 문제 정보에는 오늘 정답을 짐작할 값이 없다`() {
         mvc.perform(get("/v1/puzzles/today")).andExpect(status().isOk)
             .andExpect(jsonPath("$.puzzleNo").value(1))
             .andExpect(jsonPath("$.date").value("2026-12-26"))
             .andExpect(jsonPath("$.nextPuzzleAt").value("2026-12-27T00:00:00+09:00"))
             .andExpect(jsonPath("$.serverTime").value("2026-12-26T21:00:00+09:00"))
-            .andExpect(jsonPath("$.length()").value(4))
+            .andExpect(jsonPath("$.yesterdayAnswer").value(null as String?))
+            .andExpect(jsonPath("$.length()").value(5))
     }
 
     @Test
@@ -135,6 +136,16 @@ class PuzzleControllerTest(@Autowired val mvc: MockMvc, @Autowired val clock: Mu
     fun `깨진 multipart 요청도 서버 오류가 되지 않는다`() {
         mvc.perform(post("/v1/puzzles/1/guesses").contentType("multipart/form-data").content("x"))
             .andExpect(status().isUnsupportedMediaType)
+    }
+
+    @Test
+    fun `어제 정답은 자정이 지나야 알려준다`() {
+        clock.now = seoul("2026-12-26T23:59:59")
+        mvc.perform(get("/v1/puzzles/today")).andExpect(jsonPath("$.puzzleNo").value(1))
+            .andExpect(jsonPath("$.yesterdayAnswer").value(null as String?))
+        clock.now = seoul("2026-12-27T00:00:00")
+        mvc.perform(get("/v1/puzzles/today")).andExpect(jsonPath("$.puzzleNo").value(2))
+            .andExpect(jsonPath("$.yesterdayAnswer").value("사랑"))
     }
 
     @Test
