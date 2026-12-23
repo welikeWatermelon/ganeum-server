@@ -1,7 +1,7 @@
-# 말모이 서버
+# 가늠 서버
 
-하루에 한 단어를 뜻으로 맞히는 게임 '말모이'의 서버예요. 추측한 단어와 정답의 유사도와 순위를 계산해요.
-앱은 [malmoi-app](https://github.com/welikeWatermelon/malmoi-app)에 있어요.
+하루에 한 단어를 뜻으로 맞히는 게임 '가늠'의 서버예요. 추측한 단어와 정답의 유사도와 순위를 계산해요.
+앱은 [ganeum-app](https://github.com/welikeWatermelon/ganeum-app)에 있어요.
 
 - Kotlin 2.4, Spring Boot 4.2, JDK 21
 - 유사도: FastText 한국어 벡터 88,821개
@@ -20,10 +20,10 @@ Windows PC의 PowerShell, 이 폴더에서 실행해요.
 
 | 환경변수 | 뜻 |
 |---|---|
-| MALMOI_DATA_DIR | words.txt, vectors.f32가 있는 폴더 |
-| MALMOI_ANSWERS_PATH | 정답 파일. 한 줄에 `문제번호,단어` |
-| MALMOI_LAUNCH_DATE | 1번 문제가 열리는 날 |
-| MALMOI_DB_PATH | 방문 기록 파일. 기본값 malmoi.db |
+| GANEUM_DATA_DIR | words.txt, vectors.f32가 있는 폴더 |
+| GANEUM_ANSWERS_PATH | 정답 파일. 한 줄에 `문제번호,단어` |
+| GANEUM_LAUNCH_DATE | 1번 문제가 열리는 날 |
+| GANEUM_DB_PATH | 방문 기록 파일. 기본값 ganeum.db |
 
 ## 설계
 
