@@ -41,7 +41,8 @@ class PuzzleService(
 
     /** 공유했는지는 앱이 확인한다. 정답이 아닌 단어 하나라서 주소를 직접 불러도 잃을 것이 적다. */
     fun hint(puzzleNo: Int): HintResponse {
-        val neighbor = openPuzzle(puzzleNo).neighbors[HINT_RANK - 1]
+        val ranking = openPuzzle(puzzleNo)
+        val neighbor = ranking.hint(vectors.wordAt(ranking.answer))
         return HintResponse(neighbor.rank, neighbor.word)
     }
 
@@ -63,9 +64,5 @@ class PuzzleService(
     private fun wordIndex(raw: String): Int {
         val word = normalizeWord(raw) ?: throw ApiException(ErrorCode.INVALID_WORD)
         return vectors.indexOf(word) ?: throw ApiException(ErrorCode.UNKNOWN_WORD)
-    }
-
-    private companion object {
-        const val HINT_RANK = 10
     }
 }

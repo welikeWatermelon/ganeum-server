@@ -10,7 +10,7 @@
 |---|---|---|
 | GET /v1/puzzles/today | 없음 | `{"puzzleNo":1,"date":"2026-12-26","nextPuzzleAt":"2026-12-27T00:00:00+09:00","serverTime":"2026-12-26T21:00:00+09:00","yesterdayAnswer":null}` |
 | POST /v1/puzzles/{no}/guesses | `{"word":"하늘"}` | `{"word":"하늘","score":46.44,"rank":13,"correct":false}` |
-| POST /v1/puzzles/{no}/hint | 없음 | `{"rank":10,"word":"파도"}` 10위 단어. 공유했는지는 앱이 확인한다 |
+| POST /v1/puzzles/{no}/hint | 없음 | `{"rank":10,"word":"파도"}` 10위 단어. 정답과 글자가 겹치면 그다음 순위. 공유했는지는 앱이 확인한다 |
 | POST /v1/puzzles/{no}/neighbors | `{"answer":"바다"}` | `{"answer":"바다","words":[{"rank":1,"word":"육지","score":54.07}]}` (1000개) |
 | POST /v1/visits | 없음, `X-Install-Id` 필수 | 204. 같은 기기는 하루 한 번만 기록 |
 
