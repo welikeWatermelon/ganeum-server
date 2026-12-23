@@ -36,15 +36,17 @@ com.ganeum.server
 │   ├── service     게임 규칙(PuzzleService), 순위 계산과 보관(RankingService)
 │   ├── scheduler   23시와 서버 시작 때 순위 준비
 │   ├── repository  정답 파일 읽기
+│   ├── config      설정값으로 만드는 빈
 │   ├── domain      문제 번호 계산, 순위
 │   └── dto         요청·응답 모양
 ├── visit           방문 기록과 재방문율 (controller, service, repository)
 ├── word            단어 정리(domain), 단어 벡터(repository)
-└── global          공통: config, exception, ratelimit
+└── global          공통: config, exception, ratelimit, time
 ```
 
 - 호출은 controller → service → repository 한 방향이에요. domain은 다른 계층을 몰라요.
-- `puzzle`과 `visit`은 `word`와 `global`을 써도 되지만 반대는 안 돼요. `visit`은 `puzzle`에서 한국 시간대 상수만 가져와요.
+- `puzzle`과 `visit`은 `word`와 `global`을 써도 되지만 반대는 안 돼요.
+- 이 규칙들은 `ArchitectureTest`가 지켜요. 어기면 테스트가 실패해요.
 - 새 기능은 최상위에 패키지를 하나 만들고 같은 계층 이름을 써요.
 
 | 바꿀 것 | 볼 곳 |
