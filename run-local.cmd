@@ -1,5 +1,7 @@
 @echo off
 rem Run the server for local development. Uses answers.local.csv, never the real answers.
+rem Show Korean logs correctly
+chcp 65001 >nul
 cd /d "%~dp0"
 if not exist data\out\vectors.f32 (
   echo data\out is empty. See data\README.md
