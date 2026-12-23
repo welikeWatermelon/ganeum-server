@@ -1,6 +1,6 @@
 package com.ganeum.server.visit.service
 
-import com.ganeum.server.puzzle.domain.PuzzleCalendar
+import com.ganeum.server.global.time.KOREA
 import com.ganeum.server.visit.repository.VisitRepository
 import java.time.Clock
 import java.time.LocalDate
@@ -11,7 +11,7 @@ import org.springframework.stereotype.Service
 @Service
 class VisitService(private val visitRepository: VisitRepository, private val clock: Clock) {
     fun record(installId: UUID) =
-        visitRepository.save(installId, LocalDate.ofInstant(clock.instant(), PuzzleCalendar.ZONE))
+        visitRepository.save(installId, LocalDate.ofInstant(clock.instant(), KOREA))
 
     /** 그날 처음 온 사람 중 다음 날 다시 온 비율. 처음 온 사람이 없으면 null. */
     fun nextDayRetention(date: LocalDate): Double? {
