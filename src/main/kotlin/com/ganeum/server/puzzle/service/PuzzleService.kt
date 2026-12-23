@@ -4,7 +4,6 @@ import com.ganeum.server.global.exception.ApiException
 import com.ganeum.server.global.exception.ErrorCode
 import com.ganeum.server.puzzle.domain.PuzzleCalendar
 import com.ganeum.server.puzzle.domain.Ranking
-import com.ganeum.server.puzzle.dto.GiveUpResponse
 import com.ganeum.server.puzzle.dto.GuessResponse
 import com.ganeum.server.puzzle.dto.NeighborsResponse
 import com.ganeum.server.puzzle.dto.TodayResponse
@@ -36,8 +35,6 @@ class PuzzleService(
             correct = word == ranking.answer,
         )
     }
-
-    fun giveUp(puzzleNo: Int) = GiveUpResponse(vectors.wordAt(openPuzzle(puzzleNo).answer))
 
     /** 정답을 아는 것 자체가 열람 자격이라 토큰이나 세션을 두지 않는다. */
     fun neighbors(puzzleNo: Int, raw: String): NeighborsResponse {

@@ -10,7 +10,6 @@ class ResponseToStringTest {
     fun `응답 객체를 로그에 찍어도 단어가 보이지 않는다`() {
         val responses = listOf(
             GuessResponse("비밀정답", 100.0, null, true),
-            GiveUpResponse("비밀정답"),
             NeighborsResponse("비밀정답", listOf(Neighbor(1, "비밀정답", 50.0))),
             Neighbor(1, "비밀정답", 50.0),
         )
