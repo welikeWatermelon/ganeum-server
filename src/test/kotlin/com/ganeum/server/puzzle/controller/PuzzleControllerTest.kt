@@ -2,6 +2,7 @@ package com.ganeum.server.puzzle.controller
 
 import com.ganeum.server.MutableClock
 import com.ganeum.server.seoul
+import com.jayway.jsonpath.JsonPath
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
@@ -154,6 +155,17 @@ class PuzzleControllerTest(@Autowired val mvc: MockMvc, @Autowired val clock: Mu
     }
 
     @Test
+    fun `힌트는 10위 단어 하나만 준다`() {
+        val words = send("1/neighbors", """{"answer":"사랑"}""").andReturn().response.contentAsString
+        val tenth = JsonPath.read<String>(words, "$.words[9].word")
+        send("1/hint").andExpect(status().isOk)
+            .andExpect(jsonPath("$.rank").value(10))
+            .andExpect(jsonPath("$.word").value(tenth))
+            .andExpect(jsonPath("$.length()").value(2))
+        send("2/hint").fails(404, "PUZZLE_NOT_FOUND")
+    }
+
+    @Test
     fun `상위 단어는 정답을 아는 사람만 본다`() {
         send("1/neighbors", """{"answer":"증오"}""").fails(403, "ANSWER_MISMATCH")
         send("1/neighbors", """{"answer":"사랑"}""").andExpect(status().isOk)
@@ -167,7 +179,7 @@ class PuzzleControllerTest(@Autowired val mvc: MockMvc, @Autowired val clock: Mu
         val answer = "사랑"
         val bodies = listOf(
             mvc.perform(get("/v1/puzzles/today")), guess(1, "증오"), guess(1, "친구"), guess(1, "없는단어"), guess(1, "x"),
-            guess(2, "바다"), send("1/neighbors", """{"answer":"증오"}"""), send("1/guesses", "{"),
+            guess(2, "바다"), send("1/hint"), send("1/neighbors", """{"answer":"증오"}"""), send("1/guesses", "{"),
         ).map { it.andReturn().response.let { r -> r.contentAsString + r.headerNames.map(r::getHeaders) } }
         assertThat(bodies).allSatisfy { assertThat(it).doesNotContain(answer) }
 

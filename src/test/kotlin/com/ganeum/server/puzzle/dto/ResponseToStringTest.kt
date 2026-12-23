@@ -13,6 +13,7 @@ class ResponseToStringTest {
         val responses = listOf(
             TodayResponse(2, now.toLocalDate(), now.plusDays(1), now, "비밀정답"),
             GuessResponse("비밀정답", 100.0, null, true),
+            HintResponse(10, "비밀정답"),
             NeighborsResponse("비밀정답", listOf(Neighbor(1, "비밀정답", 50.0))),
             Neighbor(1, "비밀정답", 50.0),
         )
