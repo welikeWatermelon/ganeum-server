@@ -1,6 +1,6 @@
 package com.ganeum.server.visit.service
 
-import com.ganeum.server.puzzle.PuzzleCalendar
+import com.ganeum.server.puzzle.domain.PuzzleCalendar
 import com.ganeum.server.visit.repository.VisitRepository
 import java.time.Clock
 import java.time.LocalDate

@@ -1,6 +1,6 @@
 package com.ganeum.server
 
-import com.ganeum.server.word.WordVectors
+import com.ganeum.server.word.repository.WordVectorRepository
 import java.nio.file.Path
 import java.time.Clock
 import java.time.Instant
@@ -9,7 +9,7 @@ import java.time.ZonedDateTime
 
 val SEOUL: ZoneId = ZoneId.of("Asia/Seoul")
 val TEST_DATA: Path = Path.of("src/test/resources/data")
-val testVectors: WordVectors by lazy { WordVectors.load(TEST_DATA) }
+val testVectors: WordVectorRepository by lazy { WordVectorRepository.load(TEST_DATA) }
 
 fun seoul(text: String): Instant = ZonedDateTime.parse("$text+09:00").toInstant()
 
