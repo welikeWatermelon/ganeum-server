@@ -3,7 +3,7 @@ spring:
   servlet.multipart.enabled: false     # 파일을 받지 않는다
   mvc.log-resolved-exception: false   # 예외 메시지에 요청 본문이 섞이는 것을 막는다
   datasource:
-    url: jdbc:sqlite:${GANEUM_DB_PATH:ganeum.db}?journal_mode=WAL&busy_timeout=3000
+    url: jdbc:sqlite:${GANEUM_DB_PATH:ganeum.db}?journal_mode=WAL&busy_timeout=3000&synchronous=NORMAL
     hikari.maximum-pool-size: 1        # SQLite는 한 번에 하나만 쓸 수 있다
   sql.init.mode: always                # 켜질 때 schema.sql로 표를 만든다
 
