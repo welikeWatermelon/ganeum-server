@@ -1,12 +1,12 @@
 spring:
-  application.name: malmoi-server
+  application.name: ganeum-server
   servlet.multipart.enabled: false     # 파일을 받지 않는다
   mvc.log-resolved-exception: false   # 예외 메시지에 요청 본문이 섞이는 것을 막는다
 
-malmoi:
-  data-dir: ${MALMOI_DATA_DIR}
-  answers-path: ${MALMOI_ANSWERS_PATH}
-  launch-date: ${MALMOI_LAUNCH_DATE}
-  db-path: ${MALMOI_DB_PATH:malmoi.db}
+ganeum:
+  data-dir: ${GANEUM_DATA_DIR}
+  answers-path: ${GANEUM_ANSWERS_PATH}
+  launch-date: ${GANEUM_LAUNCH_DATE}
+  db-path: ${GANEUM_DB_PATH:ganeum.db}
 
 management.endpoints.web.exposure.include: health
