@@ -13,7 +13,7 @@ class GamePropertiesTest {
     @Test
     fun acceptsSiblingRelativePath() {
         ApplicationContextRunner().withUserConfiguration(Config::class.java)
-            .withPropertyValues("ganeum.data-dir=../other/out", "ganeum.answers-path=../other/out/answers.csv", "ganeum.launch-date=2026-12-26", "ganeum.db-path=ganeum.db")
+            .withPropertyValues("ganeum.data-dir=../other/out", "ganeum.answers-path=../other/out/answers.csv", "ganeum.launch-date=2026-12-26")
             .run {
                 assertThat(it).hasNotFailed()
                 assertThat(Path.of(it.getBean(GameProperties::class.java).dataDir)).isEqualTo(Path.of("../other/out"))

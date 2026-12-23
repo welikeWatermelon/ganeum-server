@@ -27,7 +27,7 @@ import org.springframework.test.web.servlet.result.MockMvcResultMatchers.status
         "ganeum.data-dir=src/test/resources/data",
         "ganeum.answers-path=src/test/resources/data/answers.csv",
         "ganeum.launch-date=2026-12-26",
-        "ganeum.db-path=build/tmp/api-test.db",
+        "spring.datasource.url=jdbc:sqlite::memory:",
         "ganeum.rate-limit.per-install=1000",
         "ganeum.rate-limit.per-ip=1000",
     ],

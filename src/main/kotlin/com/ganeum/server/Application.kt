@@ -4,7 +4,6 @@ import com.ganeum.server.common.RateLimitProperties
 import com.ganeum.server.puzzle.AnswerBook
 import com.ganeum.server.puzzle.PuzzleCalendar
 import com.ganeum.server.puzzle.PuzzleRankings
-import com.ganeum.server.visit.VisitLog
 import com.ganeum.server.word.WordVectors
 import org.springframework.boot.autoconfigure.SpringBootApplication
 import org.springframework.boot.context.properties.ConfigurationProperties
@@ -27,7 +26,7 @@ fun main(args: Array<String>) {
 
 // 경로를 Path로 받으면 Spring이 "../"를 클래스패스 주소로 해석해 실패하므로 문자열로 받는다
 @ConfigurationProperties("ganeum")
-data class GameProperties(val dataDir: String, val answersPath: String, val launchDate: LocalDate, val dbPath: String)
+data class GameProperties(val dataDir: String, val answersPath: String, val launchDate: LocalDate)
 
 @Configuration
 @EnableScheduling
@@ -46,7 +45,4 @@ class GameConfig(private val props: GameProperties) {
 
     @Bean
     fun puzzleRankings(vectors: WordVectors, answers: AnswerBook) = PuzzleRankings(vectors, answers)
-
-    @Bean
-    fun visitLog(clock: Clock) = VisitLog(Path.of(props.dbPath), clock)
 }
