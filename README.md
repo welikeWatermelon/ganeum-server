@@ -31,7 +31,7 @@ Windows PC의 PowerShell, 이 폴더에서 실행해요.
 
 ```
 com.ganeum.server
-├── puzzle          오늘의 문제, 추측, 포기, 상위 1000개
+├── puzzle          오늘의 문제, 추측, 상위 1000개
 │   ├── controller  주소와 요청·응답 연결
 │   ├── service     게임 규칙(PuzzleService), 순위 계산과 보관(RankingService)
 │   ├── scheduler   23시와 서버 시작 때 순위 준비

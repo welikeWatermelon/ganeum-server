@@ -97,7 +97,6 @@ class PuzzleControllerTest(@Autowired val mvc: MockMvc, @Autowired val clock: Mu
     fun `그제 문제는 닫힌다`() {
         clock.now = seoul("2026-12-28T00:00:00")
         guess(1, "증오").fails(410, "PUZZLE_CLOSED")
-        send("1/give-up").fails(410, "PUZZLE_CLOSED")
     }
 
     @Test
@@ -106,7 +105,6 @@ class PuzzleControllerTest(@Autowired val mvc: MockMvc, @Autowired val clock: Mu
         val b = guess(999, "바다").fails(404, "PUZZLE_NOT_FOUND").andReturn().response.contentAsString
         assertThat(a.replace("/2/", "/N/")).isEqualTo(b.replace("/999/", "/N/"))
         guess(0, "바다").fails(404, "PUZZLE_NOT_FOUND")
-        send("2/give-up").fails(404, "PUZZLE_NOT_FOUND")
     }
 
     @Test
@@ -140,8 +138,8 @@ class PuzzleControllerTest(@Autowired val mvc: MockMvc, @Autowired val clock: Mu
     }
 
     @Test
-    fun `포기하면 정답을 준다`() {
-        send("1/give-up").andExpect(status().isOk).andExpect(jsonPath("$.answer").value("사랑"))
+    fun `정답을 알려주는 주소는 없다`() {
+        send("1/give-up").andExpect(status().isNotFound)
     }
 
     @Test
@@ -163,7 +161,6 @@ class PuzzleControllerTest(@Autowired val mvc: MockMvc, @Autowired val clock: Mu
         assertThat(bodies).allSatisfy { assertThat(it).doesNotContain(answer) }
 
         guess(1, answer)
-        send("1/give-up")
         send("1/neighbors", """{"answer":"$answer"}""")
         send("1/guesses", """{"word":"$answer" """)
         assertThat(output.all).doesNotContain(answer)
