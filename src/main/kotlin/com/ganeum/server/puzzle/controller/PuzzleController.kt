@@ -19,6 +19,9 @@ class PuzzleController(private val service: PuzzleService) {
     @PostMapping("/{puzzleNo}/guesses")
     fun guess(@PathVariable puzzleNo: Int, @RequestBody body: GuessRequest) = service.guess(puzzleNo, body.word)
 
+    @PostMapping("/{puzzleNo}/hint")
+    fun hint(@PathVariable puzzleNo: Int) = service.hint(puzzleNo)
+
     @PostMapping("/{puzzleNo}/neighbors")
     fun neighbors(@PathVariable puzzleNo: Int, @RequestBody body: NeighborsRequest) = service.neighbors(puzzleNo, body.answer)
 }
