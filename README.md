@@ -4,7 +4,7 @@
 앱은 [ganeum-app](https://github.com/welikeWatermelon/ganeum-app)에 있어요.
 
 - Kotlin 2.4, Spring Boot 4.2, JDK 21
-- 유사도: FastText 한국어 벡터 88,821개
+- 유사도: FastText 한국어 벡터 89,094개
 - API: [docs/api-spec.md](docs/api-spec.md)
 
 ## 실행
