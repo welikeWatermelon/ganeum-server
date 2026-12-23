@@ -23,7 +23,38 @@ Windows PC의 PowerShell, 이 폴더에서 실행해요.
 | GANEUM_DATA_DIR | words.txt, vectors.f32가 있는 폴더 |
 | GANEUM_ANSWERS_PATH | 정답 파일. 한 줄에 `문제번호,단어` |
 | GANEUM_LAUNCH_DATE | 1번 문제가 열리는 날 |
-| GANEUM_DB_PATH | 방문 기록 파일. 기본값 ganeum.db |
+| GANEUM_DB_PATH | 방문 기록 파일. 기본값 ganeum.db. 파일을 둘 폴더는 미리 있어야 해요 |
+
+## 구조
+
+기능별로 패키지를 나누고, 그 안을 계층으로 나눴어요. [Spring Boot 문서의 예시](https://docs.spring.io/spring-boot/reference/using/structuring-your-code.html)처럼 한 기능의 Controller, Service, Repository가 한곳에 모여요.
+
+```
+com.ganeum.server
+├── puzzle          오늘의 문제, 추측, 포기, 상위 1000개
+│   ├── controller  주소와 요청·응답 연결
+│   ├── service     게임 규칙(PuzzleService), 순위 계산과 보관(RankingService)
+│   ├── scheduler   23시와 서버 시작 때 순위 준비
+│   ├── repository  정답 파일 읽기
+│   ├── domain      문제 번호 계산, 순위
+│   └── dto         요청·응답 모양
+├── visit           방문 기록과 재방문율 (controller, service, repository)
+├── word            단어 정리(domain), 단어 벡터(repository)
+└── global          공통: config, exception, ratelimit
+```
+
+- 호출은 controller → service → repository 한 방향이에요. domain은 다른 계층을 몰라요.
+- `puzzle`과 `visit`은 `word`와 `global`을 써도 되지만 반대는 안 돼요. `visit`은 `puzzle`에서 한국 시간대 상수만 가져와요.
+- 새 기능은 최상위에 패키지를 하나 만들고 같은 계층 이름을 써요.
+
+| 바꿀 것 | 볼 곳 |
+|---|---|
+| 채점, 어제 문제 허용 같은 규칙 | `puzzle/service/PuzzleService` |
+| 순위 개수, 계산 방법 | `puzzle/service/RankingService` |
+| 응답에 항목 추가 | `puzzle/dto`, `docs/api-spec.md` |
+| 오류 코드와 문구 | `global/exception/ErrorCode` |
+| 요청 제한 횟수 | `application.yml`의 `ganeum.rate-limit` (기본값은 `RateLimitProperties`) |
+| 표 구조 | `src/main/resources/schema.sql`, `visit/repository` |
 
 ## 설계
 
