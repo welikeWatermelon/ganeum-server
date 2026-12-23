@@ -1,0 +1,18 @@
+.gradle/
+build/
+.kotlin/
+.idea/
+*.iml
+
+# 단어 데이터 생성물과 원본
+data/raw/
+data/out/
+__pycache__/
+.pytest_cache/
+
+# 정답은 어떤 경로에서도 올리지 않는다
+answers*.csv
+!src/test/resources/data/answers.csv
+
+*.db
+*.db-*
